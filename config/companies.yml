@@ -1,0 +1,17 @@
+- name: company_1
+  id: 1
+  required_files:
+    - customers
+
+- name: company_2
+  id: 2
+  required_files:
+    - customers
+    - transactions
+
+- name: company_3
+  id: 3
+  required_files:
+    - customers
+    - transactions
+    - clicks

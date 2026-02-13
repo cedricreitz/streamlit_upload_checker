@@ -1,0 +1,28 @@
+name: "customer" # will be shown in dropdown
+read_options:
+  filetype: csv
+  delimiter: ";"
+  encoding: "utf8"
+  has_header: true
+allow_additional_columns: false
+total_rowcount_range:
+- min: 0
+- max: 10
+schema:
+- name: Date # if no schema use col ids and make it recognize numbers
+  case_sensitive: true
+  type: date
+  isnull: false
+  primary_key: true
+  other_checks:
+    - type: regex
+      description: "regex description here"
+      pattern: "^[A-Z]{3}$"
+    - type: unique
+    - type: not_null
+    - type: range
+      min: 0
+      max: 100
+    - type: no_leading_whitespace
+    - type: no_trailing_whitespace
+    - type: contains_only_one_value

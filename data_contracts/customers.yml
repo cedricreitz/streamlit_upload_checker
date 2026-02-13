@@ -1,0 +1,36 @@
+version: 1
+type: table
+
+format:
+  type: csv
+  delimiter: ";"
+  encoding: utf8
+  header: true
+
+constraints:
+  rowCount:
+    min: 0
+    max: 10
+
+schema:
+  fields:
+    - name: Date
+      type: date
+      constraints:
+        required: true
+        unique: true
+
+        # Your regex (kept, but note: regex + date is contradictory)
+        pattern: "^[A-Z]{3}$"
+
+        # Your numeric range (also contradictory for dates)
+        minimum: 0
+        maximum: 100
+
+        custom:
+          - name: no_leading_whitespace
+            description: "Value must not start with whitespace"
+          - name: no_trailing_whitespace
+            description: "Value must not end with whitespace"
+          - name: contains_only_one_value
+            description: "Column must contain exactly one unique value"
